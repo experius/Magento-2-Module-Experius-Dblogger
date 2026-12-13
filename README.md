@@ -1,3 +1,5 @@
+![Database Logger](docs/images/banner.svg)
+
 # experius/module-dblogger
 
 Magento 2 module **Experius_Dblogger** (`Experius_Dblogger`) that stores application log lines in the database and exposes them in the Admin UI and via REST API. Custom code writes structured entries (module, action, message, type, optional context); staff and integrations can browse or manage them without reading filesystem logs.
