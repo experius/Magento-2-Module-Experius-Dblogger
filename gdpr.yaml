@@ -1,0 +1,10 @@
+---
+# Anonymization profile for Experius_Dblogger (smile/gdpr-dump 5.x).
+# Consuming Magento 2 projects compose this file via `extends:` alongside the core `magento2` template.
+#
+# Table `experius_dblogger` is standalone (PK `log_id` only; no inbound FKs from other tables).
+# Rows store free-form `message` and `context` payloads that may contain customer PII.
+
+tables:
+    experius_dblogger:
+        truncate: true

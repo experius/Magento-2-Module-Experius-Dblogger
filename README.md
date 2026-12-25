@@ -76,6 +76,21 @@ bin/magento cache:flush
 
 The `experius_dblogger` table is created or updated from `etc/db_schema.xml` during `setup:upgrade`.
 
+## GDPR anonymization (`smile/gdpr-dump`)
+
+This package ships [`gdpr.yaml`](gdpr.yaml) for [Smile GDPR Dump](https://github.com/Smile-SA/gdpr-dump) 5.x. Log `message` and `context` values can hold personal data, so the profile **truncates** `experius_dblogger` (schema-only in anonymized dumps). No primary keys, foreign keys, or join IDs are rewritten—the table has no inbound foreign keys.
+
+In your Magento 2 project, extend the core template and this module profile (path matches Composer install location):
+
+```yaml
+extends:
+    - 'magento2'
+    - 'vendor/experius/module-dblogger/gdpr.yaml'
+version: '2.4.8'
+```
+
+Adjust `version` to your Magento release. Run `vendor/bin/gdpr-dump` with your project’s main GDPR config that includes the snippet above.
+
 ## Configuration
 
 ### Admin navigation
